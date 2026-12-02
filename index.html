@@ -63,9 +63,9 @@ h1 span{background:var(--degrade);-webkit-background-clip:text;background-clip:t
 .halo{position:absolute;top:8%;left:50%;width:520px;height:520px;margin-left:-260px;border-radius:50%;filter:blur(70px);pointer-events:none}
 .halo-crepuscule{background:radial-gradient(circle,rgba(123,47,247,.55),rgba(224,53,156,.25) 50%,transparent 70%);animation:recto 12s infinite}
 .halo-aube{background:radial-gradient(circle,rgba(255,122,31,.5),rgba(224,53,156,.25) 50%,transparent 70%);animation:verso 12s infinite}
-figcaption{position:relative;height:24px;margin-top:28px;width:100%;text-align:center;font-size:14px;color:var(--texte-2)}
+figcaption{display:grid;margin-top:28px;width:100%;max-width:340px;text-align:center;font-size:14px;line-height:1.5;color:var(--texte-2)}
 figcaption b{color:var(--texte);font-weight:600}
-.legende{position:absolute;left:0;right:0}
+.legende{grid-area:1/1}
 .note-ia{margin:14px 0 0;max-width:300px;text-align:center;font-size:12px;line-height:1.5;color:#8A7BA6}
 .l-crepuscule{animation:recto 12s infinite}
 .l-aube{animation:verso 12s infinite}
@@ -98,7 +98,6 @@ footer{padding:32px 0 48px;border-top:1px solid var(--lisere);font-size:13px;col
   .cartes{grid-template-columns:1fr}
   header nav a:not([href="#contact"]){display:none}
   header img{height:18px}
-  figcaption{height:44px}
 }
 </style>
 </head>
