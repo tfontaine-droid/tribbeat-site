@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRIBBEAT · Avant. Pendant. Après. · Bientôt disponible</title>
-<meta name="description" content="TRIBBEAT, le réseau social de celles et ceux qui aiment sortir : soirées, artistes, lieux, tribus et rencontres. Bientôt disponible, à Paris d'abord.">
+<title>TRIBBEAT · Avant. Pendant. Après. · Rejoins-nous</title>
+<meta name="description" content="TRIBBEAT, le réseau social de celles et ceux qui aiment sortir : soirées, artistes, lieux, tribus et rencontres. Rejoins-nous, à Paris d'abord.">
 <link rel="icon" href="assets/icone.png">
-<meta property="og:title" content="TRIBBEAT · Bientôt disponible">
+<meta property="og:title" content="TRIBBEAT · Rejoins-nous">
 <meta property="og:description" content="Avant. Pendant. Après. La nuit continue sur TRIBBEAT.">
 <meta property="og:image" content="https://tribbeat.com/assets/icone.png">
 <style>
@@ -75,6 +75,13 @@ figcaption b{color:var(--texte);font-weight:600}
   .telephone,.halo,.legende{animation:none}
   .halo-aube,.l-aube{opacity:0}
 }
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 28px}
+.bouton{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--degrade);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(224,53,156,.35)}
+.bouton:hover{filter:brightness(1.1)}
+.stores{display:flex;gap:10px}
+/* badges non cliquables tant que l'appli n'est pas dans les stores */
+.store{display:flex;flex-direction:column;justify-content:center;padding:7px 14px;border:1px solid var(--lisere);border-radius:12px;background:var(--verre);font-size:15px;font-weight:600;line-height:1.2;color:var(--texte-2);cursor:default}
+.store small{font-size:11px;font-weight:400;letter-spacing:.04em}
 section{padding:72px 0;border-top:1px solid var(--lisere)}
 h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:20px}
 .texte{max-width:40em;color:var(--texte-2)}
@@ -112,8 +119,15 @@ footer{padding:32px 0 48px;border-top:1px solid var(--lisere);font-size:13px;col
 <main id="haut">
   <div class="hero">
     <div>
-      <span class="badge"><i class="point"></i>Très vite · Paris</span>
-      <h1>Bientôt sur <span>TRIBBEAT.</span></h1>
+      <span class="badge"><i class="point"></i>Bêta ouverte · Paris</span>
+      <h1>Rejoins-nous sur <span>TRIBBEAT.</span></h1>
+      <div class="actions">
+        <a class="bouton" href="https://nightnight.kleinshark.pro/">Ouvrir TRIBBEAT</a>
+        <div class="stores">
+          <span class="store"><small>Bientôt sur</small>l'App Store</span>
+          <span class="store"><small>Bientôt sur</small>Google Play</span>
+        </div>
+      </div>
       <p class="sous-titre">Avant. Pendant. Après.</p>
       <p class="chapeau"><strong>La nuit ne se vit pas seulement sur une piste de danse.</strong> TRIBBEAT est le réseau social de celles et ceux qui aiment sortir, se retrouver, découvrir, partager et faire des rencontres.</p>
     </div>
