@@ -9,194 +9,456 @@
 <meta property="og:title" content="TRIBBEAT · Rejoins-nous">
 <meta property="og:description" content="Avant. Pendant. Après. La nuit continue sur TRIBBEAT.">
 <meta property="og:image" content="https://tribbeat.com/assets/icone.png">
+<link rel="preload" href="assets/Unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Unbounded";src:url(assets/Unbounded-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Unbounded";src:url(assets/Unbounded-800-latin.woff2) format("woff2");font-weight:800;font-display:swap}
+@property --teinte{syntax:'<number>';inherits:true;initial-value:266}
 :root{
   color-scheme:dark;
-  --nuit:#0E0A1A;--prune:#1A1030;--texte:#F6F2FB;--texte-2:#B6A8CC;
-  --lisere:rgba(255,255,255,.13);--verre:rgba(255,255,255,.055);
-  --degrade:linear-gradient(90deg,#7B2FF7 0%,#E0359C 55%,#FF7A1F 100%);
-  --titre:"Unbounded",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --nuit:#0B0816;--texte:#F6F2FB;--texte-2:#BDB1D2;--texte-3:#8F82A8;
+  --lisere:rgba(255,255,255,.12);--verre:rgba(24,14,44,.5);
+  --degrade:linear-gradient(95deg,#7B2FF7 0%,#E0359C 55%,#FF7A1F 100%);
+  --titre:"Unbounded",system-ui,sans-serif;
   --corps:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --w:min(300px,62vw,36vh); /* largeur du téléphone */
+  --teinte:266;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--nuit);color:var(--texte);font:400 17px/1.6 var(--corps);
-  background-image:radial-gradient(900px 480px at 85% -10%,rgba(224,53,156,.18),transparent 60%),
-                   radial-gradient(800px 560px at -10% 30%,rgba(123,47,247,.16),transparent 60%);
-  background-repeat:no-repeat}
-a{color:var(--texte)}
-a:focus-visible{outline:2px solid #FF6FB0;outline-offset:3px}
-.page{max-width:1040px;margin:0 auto;padding:0 24px}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
-header img{height:22px;width:auto}
-header nav a{color:var(--texte-2);text-decoration:none;font-size:15px;margin-left:20px}
-header nav a:hover{color:var(--texte)}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:72px 0 96px}
-.badge{display:inline-block;border:1px solid var(--lisere);background:var(--verre);border-radius:999px;
-  padding:6px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--texte-2)}
-h1,h2,h3{font-family:var(--titre);font-weight:800;line-height:1.1;margin:0}
-h1{font-size:clamp(40px,6.4vw,72px);margin:20px 0 24px}
-h1 span{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
-.chapeau{font-size:20px;color:var(--texte-2);max-width:34em;margin:0}
-.chapeau strong{color:var(--texte)}
-.badge .point{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2EE36B;margin-right:8px;vertical-align:1px;box-shadow:0 0 10px #2EE36B}
-.sous-titre{font-family:var(--titre);font-weight:500;font-size:clamp(18px,2.2vw,24px);margin:0 0 20px;letter-spacing:.02em}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--texte);font:400 17px/1.6 var(--corps);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--titre);font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #FF6FB0;outline-offset:3px}
+.degrade{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* Le téléphone qui tourne : recto = crépuscule (accueil), verso = aube (The Room) */
-.scene{position:relative;margin:0;justify-self:center;perspective:1600px;display:flex;flex-direction:column;align-items:center}
-.telephone{position:relative;width:min(300px,72vw);aspect-ratio:852/1846;transform-style:preserve-3d;
-  animation:tourne 12s infinite}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:44px;padding:9px;
-  background:linear-gradient(145deg,#3a3152,#0b0814 40%,#2a2140);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),0 40px 90px rgba(0,0,0,.6)}
-.face img{display:block;width:100%;height:100%;object-fit:cover;border-radius:36px}
-.verso{transform:rotateY(180deg)}
-@keyframes tourne{
-  0%  {transform:rotateY(-16deg) rotateX(4deg);animation-timing-function:ease-in-out}
-  38% {transform:rotateY(16deg) rotateX(4deg);animation-timing-function:cubic-bezier(.6,0,.3,1)}
-  50% {transform:rotateY(164deg) rotateX(4deg);animation-timing-function:ease-in-out}
-  88% {transform:rotateY(196deg) rotateX(4deg);animation-timing-function:cubic-bezier(.6,0,.3,1)}
-  100%{transform:rotateY(344deg) rotateX(4deg)}
+/* Ciel : étoiles et lumières, du violet de la nuit à l'orange de l'aube */
+#ciel{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.voile{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1200px 700px at 80% -10%,hsl(var(--teinte) 85% 45% / .22),transparent 60%),
+             radial-gradient(900px 700px at -10% 40%,hsl(calc(var(--teinte) + 40) 80% 45% / .12),transparent 60%)}
+
+/* En-tête */
+.entete{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.entete.colle{background:rgba(11,8,22,.62);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-color:var(--lisere)}
+.entete .dedans{max-width:1200px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:28px}
+.entete img{height:20px;width:auto;display:block}
+.entete nav{display:flex;gap:26px;margin-left:auto}
+.entete nav a{font-size:15px;color:var(--texte-2);text-decoration:none}
+.entete nav a:hover{color:var(--texte)}
+.pilule{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--degrade);color:#fff;font-weight:700;font-size:15px;text-decoration:none;
+  box-shadow:0 8px 28px rgba(224,53,156,.35);transition:transform .2s,box-shadow .2s}
+.pilule:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(224,53,156,.5)}
+.pilule.grande{padding:16px 28px;font-size:17px}
+
+/* Téléphone en 3D : une vraie épaisseur */
+.tel{position:relative;width:var(--w);aspect-ratio:852/1846;transform-style:preserve-3d}
+.tel .face{position:absolute;inset:0;border-radius:calc(var(--w)*.15);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tel .avant,.tel .arriere{padding:calc(var(--w)*.032);
+  background:linear-gradient(145deg,#4a3f66,#0b0814 35%,#1c1530 70%,#3a3152);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22),0 0 calc(var(--w)*.45) hsl(var(--teinte) 90% 60% / .35)}
+.tel .avant{transform:translateZ(6px)}
+.tel .ecran{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.12);overflow:hidden;background:#000}
+.tel .avant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s}
+.tel .avant img.actif{opacity:1}
+.tel .avant .ecran::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 28%,transparent 70%,rgba(255,255,255,.05))}
+.tel .arriere{transform:rotateY(180deg) translateZ(6px)}
+.tel .arriere img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tel .tranche{position:absolute;top:7%;bottom:7%;width:12px;left:calc(50% - 6px);background:linear-gradient(180deg,#5a4d7a,#241b38 50%,#5a4d7a)}
+.tel .tranche.g{transform:rotateY(-90deg) translateZ(calc(var(--w)/2 - 1px))}
+.tel .tranche.d{transform:rotateY(90deg) translateZ(calc(var(--w)/2 - 1px))}
+.ombre{position:absolute;left:10%;right:10%;bottom:-6%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(8px);transform:translateZ(-40px)}
+
+/* 1. Ouverture */
+.ouverture{min-height:100vh;max-width:1200px;margin:-100vh auto 0;z-index:2;padding:120px 28px 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative}
+.lune{position:absolute;top:110px;left:47%;width:120px;height:120px;border-radius:50%;
+  box-shadow:-22px 18px 0 0 #E9DEFF;transform:rotate(-15deg);filter:drop-shadow(0 0 30px rgba(180,140,255,.55));opacity:.9;pointer-events:none}
+.sur-titre{display:inline-flex;align-items:center;gap:10px;font-family:var(--titre);font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--texte-2)}
+.sur-titre i{width:8px;height:8px;border-radius:50%;background:#2EE36B;box-shadow:0 0 12px #2EE36B}
+.ouverture h1{font-size:clamp(44px,7.2vw,96px);margin:22px 0 22px}
+.ouverture .chapeau{font-size:clamp(17px,1.5vw,20px);color:var(--texte-2);max-width:31em;margin:0 0 34px}
+.ouverture .chapeau strong{color:var(--texte);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.store{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:14px;border:1px solid var(--lisere);background:rgba(255,255,255,.04);color:var(--texte-2);cursor:default}
+.store svg{flex:none;opacity:.8}
+.store span{display:flex;flex-direction:column;line-height:1.15;font-size:15px;font-weight:600;color:var(--texte)}
+.store small{font-size:11px;font-weight:400;color:var(--texte-3)}
+.atouts{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;padding:0;list-style:none;font-size:14px;color:var(--texte-2)}
+.atouts li{display:flex;align-items:center;gap:8px}
+.atouts svg{color:#C8A2FF}
+.vitrine{display:grid;place-items:center;perspective:1400px}
+.place-tel{width:var(--w);aspect-ratio:852/1846;justify-self:center}
+/* Un seul téléphone : il tourne recto (TRIBBEAT) / verso (The Room) à l'accueil, puis porte tout le parcours */
+.porte{position:relative;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.legende{position:absolute;top:100%;margin-top:26px;width:320px;display:grid;text-align:center;font-size:14px;color:var(--texte-2)}
+.legende span{grid-area:1/1;transition:opacity .4s}
+.legende b{color:var(--texte);font-weight:600}
+.defiler{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;color:var(--texte-3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.defiler::after{content:"";width:1px;height:36px;background:linear-gradient(var(--texte-3),transparent)}
+
+/* 2. Le parcours */
+.parcours{position:relative}
+.scene{position:sticky;top:0;height:100vh;overflow:hidden}
+.fond{position:absolute;inset:-4%;background:center/cover;opacity:0;transform:scale(1.15);filter:brightness(.38) saturate(1.5);transition:opacity 1s,transform 8s ease-out}
+.fond.actif{opacity:1;transform:scale(1.03)}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(11,8,22,.92) 100%)}
+.scene .vitrine{position:absolute;inset:0;z-index:1}
+.carte{position:absolute;top:50%;z-index:3;width:min(380px,32vw);padding:32px 30px;border-radius:26px;background:var(--verre);border:1px solid var(--lisere);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);transform:translateY(-50%);transition:left .7s cubic-bezier(.2,.7,.2,1),right .7s cubic-bezier(.2,.7,.2,1),opacity .4s,visibility .4s}
+.rail{transition:opacity .4s,visibility .4s}
+.scene.accueil .carte,.scene.accueil .rail{opacity:0;visibility:hidden}
+.carte.gauche{left:7%;right:auto}.carte.droite{right:max(10%,140px);left:auto}
+.num{display:block;font-family:var(--titre);font-weight:800;font-size:60px;line-height:1;color:transparent;-webkit-text-stroke:1px hsl(var(--teinte) 90% 78% / .75);margin-bottom:14px}
+.etiquette{font-family:var(--titre);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:hsl(var(--teinte) 90% 78%)}
+.carte h3,.etape h3{font-size:clamp(22px,2.3vw,30px);margin:8px 0 12px}
+.carte p,.etape p{margin:0;color:var(--texte-2)}
+.rail{position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px;color:var(--texte-3);min-height:24px}
+.rail button span{opacity:0;transform:translateX(6px);transition:.25s}
+.rail button i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}
+.rail button:hover span,.rail button:focus-visible span,.rail button[aria-current] span{opacity:1;transform:none}
+.rail button[aria-current]{color:var(--texte)}
+.rail button[aria-current] i{background:var(--degrade);width:10px;height:10px;box-shadow:0 0 12px hsl(var(--teinte) 90% 60%)}
+.etapes{position:relative}
+.etape{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:560px;padding:0 28px;margin:0 auto}
+.etape:last-child{min-height:170vh} /* The Room reste à l'écran avant que la page continue */
+.js .etape{visibility:hidden} /* sans JavaScript, les textes restent lisibles ici */
+
+/* 3. Sortir l'esprit tranquille */
+.bloc{max-width:1200px;margin:0 auto;padding:140px 28px}
+.bloc .tete{max-width:640px;margin-bottom:56px}
+.bloc h2{font-size:clamp(32px,4.4vw,56px);margin:16px 0 18px}
+.bloc .tete p{color:var(--texte-2);font-size:18px;margin:0}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tuile{position:relative;padding:30px 28px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--lisere);overflow:hidden}
+.tuile::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(160deg,hsl(var(--teinte) 90% 65% / .5),transparent 40%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.tuile .icone{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(123,47,247,.18);color:#D7BCFF;margin-bottom:22px}
+.tuile h3{font-size:19px;margin-bottom:10px}
+.tuile p{margin:0;color:var(--texte-2);font-size:15px}
+
+/* 4. L'aube */
+.aube{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 28px 26vh;overflow:hidden}
+.soleil{position:absolute;left:50%;bottom:-30vmin;width:60vmin;height:60vmin;margin-left:-30vmin;border-radius:50%;
+  background:radial-gradient(circle,#FFD29A 0%,#FF9A3D 28%,#FF7A1F 42%,rgba(224,53,156,.5) 58%,transparent 72%);filter:blur(6px);opacity:.85;pointer-events:none}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(transparent,rgba(255,122,31,.14));pointer-events:none}
+.aube .dedans{position:relative;max-width:820px}
+.aube h2{font-size:clamp(38px,6.4vw,84px);margin:18px 0 22px}
+.aube p{color:var(--texte-2);font-size:19px;margin:0 auto 36px;max-width:30em}
+.aube .actions{justify-content:center}
+
+/* Pied de page */
+.pied{border-top:1px solid var(--lisere);background:rgba(11,8,22,.85)}
+.pied .dedans{max-width:1200px;margin:0 auto;padding:56px 28px 40px;display:grid;grid-template-columns:1fr 2fr;gap:48px}
+.pied img{height:18px;width:auto}
+.pied .qui{font-size:14px;color:var(--texte-2);margin-top:16px;max-width:24em}
+.legal{font-size:13px;color:var(--texte-3);columns:2;column-gap:40px}
+.legal h3{font-family:var(--corps);font-size:13px;font-weight:700;color:var(--texte-2);margin:0 0 4px;break-after:avoid}
+.legal p{margin:0 0 16px;break-inside:avoid}
+.note{grid-column:1/-1;font-size:12px;color:var(--texte-3);border-top:1px solid var(--lisere);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.couper{all:unset;cursor:pointer;font-size:12px;color:var(--texte-3);text-decoration:underline}
+
+@media (max-width:900px){
+  .entete nav{display:none}
+  .entete .dedans{padding:14px 18px}
+  .entete .pilule{margin-left:auto;padding:9px 14px;font-size:14px}
+  .ouverture{grid-template-columns:1fr auto;padding:104px 22px 60px;gap:28px;text-align:left}
+  .place-tel{width:min(var(--w),34vw)}
+  .legende{width:min(240px,40vw);font-size:12px;margin-top:18px}
+  .lune{display:none}
+  .ouverture h1{font-size:clamp(40px,11vw,60px)}
+  .atouts{gap:14px}
+  .defiler{display:none}
+  :root{--w:min(240px,56vw,30vh)}
+  .carte{width:min(300px,38vw);padding:24px 22px}
+  .carte.gauche{left:5%}.carte.droite{right:max(6%,40px)}
+  .num{font-size:40px;margin-bottom:8px}
+  .rail{right:6px;gap:4px}
+  .rail button{min-height:22px;min-width:22px;justify-content:center}
+  .rail button span{display:none}
+  .bloc{padding:96px 22px}
+  .grille{grid-template-columns:1fr}
+  .pied .dedans{grid-template-columns:1fr;gap:28px}
+  .legal{columns:1}
 }
-.halo{position:absolute;top:8%;left:50%;width:520px;height:520px;margin-left:-260px;border-radius:50%;filter:blur(70px);pointer-events:none}
-.halo-crepuscule{background:radial-gradient(circle,rgba(123,47,247,.55),rgba(224,53,156,.25) 50%,transparent 70%);animation:recto 12s infinite}
-.halo-aube{background:radial-gradient(circle,rgba(255,122,31,.5),rgba(224,53,156,.25) 50%,transparent 70%);animation:verso 12s infinite}
-figcaption{display:grid;margin-top:28px;width:100%;max-width:340px;text-align:center;font-size:14px;line-height:1.5;color:var(--texte-2)}
-figcaption b{color:var(--texte);font-weight:600}
-.legende{grid-area:1/1}
-.note-ia{margin:14px 0 0;max-width:300px;text-align:center;font-size:12px;line-height:1.5;color:#8A7BA6}
-.l-crepuscule{animation:recto 12s infinite}
-.l-aube{animation:verso 12s infinite}
-@keyframes recto{0%,40%{opacity:1}46%,94%{opacity:0}100%{opacity:1}}
-@keyframes verso{0%,40%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}
+/* Téléphone : le texte d'accueil et le téléphone restent côte à côte */
+@media (max-width:600px){
+  .ouverture{grid-template-columns:1fr 36vw;column-gap:16px;row-gap:0}
+  .ouverture .texte{display:contents}
+  .ouverture .sur-titre{grid-row:1;grid-column:1/-1;justify-self:start}
+  .ouverture h1{grid-row:2;grid-column:1/-1;margin:18px 0 20px}
+  .ouverture .chapeau{grid-row:3;grid-column:1;align-self:center;font-size:16px;margin:0}
+  .place-tel{grid-row:3;grid-column:2;width:36vw}
+  .ouverture .actions{grid-row:4;grid-column:1/-1;margin-top:28px}
+  .ouverture .atouts{grid-row:5;grid-column:1/-1}
+  .legende{display:none}
+  .scene .vitrine{inset:0 0 auto 0;height:58vh;padding-top:10vh}
+  .carte,.carte.gauche,.carte.droite{left:14px;right:14px;top:auto;bottom:4vh;width:auto;transform:none;padding:18px 20px;border-radius:20px}
+  .num{font-size:30px;margin-bottom:6px}
+  .carte h3{font-size:20px;margin:4px 0 6px}
+  .carte p{font-size:15px;line-height:1.5}
+}
+/* Animations coupées : à la demande du système ou avec le bouton */
 @media (prefers-reduced-motion:reduce){
-  .telephone,.halo,.legende{animation:none}
-  .halo-aube,.l-aube{opacity:0}
+  html{scroll-behavior:auto}
+  .fond,.tel .avant img,.carte{transition:none}
 }
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 28px}
-.bouton{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--degrade);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(224,53,156,.35)}
-.bouton:hover{filter:brightness(1.1)}
-.stores{display:flex;gap:10px}
-/* badges non cliquables tant que l'appli n'est pas dans les stores */
-.store{display:flex;flex-direction:column;justify-content:center;padding:7px 14px;border:1px solid var(--lisere);border-radius:12px;background:var(--verre);font-size:15px;font-weight:600;line-height:1.2;color:var(--texte-2);cursor:default}
-.store small{font-size:11px;font-weight:400;letter-spacing:.04em}
-section{padding:72px 0;border-top:1px solid var(--lisere)}
-h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:20px}
-.texte{max-width:40em;color:var(--texte-2)}
-.texte p{margin:0 0 16px}
-.texte strong{color:var(--texte)}
-.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.carte{background:var(--verre);border:1px solid var(--lisere);border-radius:20px;padding:24px}
-.carte h3{font-size:17px;margin-bottom:10px}
-.carte p{margin:0;color:var(--texte-2);font-size:15px}
-.trait{height:3px;width:40px;border-radius:3px;background:var(--degrade);margin-bottom:18px}
-.accroche{font-family:var(--titre);font-weight:500;font-size:clamp(22px,3vw,32px);line-height:1.3;max-width:24em}
-.contact a{font-weight:600}
-.legal{font-size:14px;color:var(--texte-2)}
-.legal h2{font-size:22px}
-.legal h3{font-size:15px;margin:24px 0 8px;color:var(--texte)}
-.legal p{margin:0 0 8px;max-width:52em}
-footer{padding:32px 0 48px;border-top:1px solid var(--lisere);font-size:13px;color:var(--texte-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media (max-width:820px){
-  .hero{grid-template-columns:1fr;padding:40px 0 64px;gap:40px}
-  .halo{width:380px;height:380px;margin-left:-190px}
-  .cartes{grid-template-columns:1fr}
-  header nav a:not([href="#contact"]){display:none}
-  header img{height:18px}
-}
+.calme .fond,.calme .tel .avant img,.calme .carte{transition:none}
 </style>
 </head>
 <body>
-<div class="page">
+<canvas id="ciel" aria-hidden="true"></canvas>
+<div class="voile" aria-hidden="true"></div>
 
-<header>
-  <a href="#haut" aria-label="TRIBBEAT, retour en haut"><img src="assets/mot-symbole.png" alt="TRIBBEAT" width="675" height="96"></a>
-  <nav><a href="#appli">L'appli</a><a href="#contact">Contact</a><a href="#mentions">Mentions légales</a></nav>
+<header class="entete" id="entete">
+  <div class="dedans">
+    <a href="#haut" aria-label="TRIBBEAT, retour en haut"><img src="assets/mot-symbole.png" alt="TRIBBEAT" width="675" height="96"></a>
+    <nav aria-label="Menu"><a href="#etape-01">L'appli</a><a href="#tranquille">Sortir tranquille</a><a href="#contact">Contact</a></nav>
+    <a class="pilule" href="https://nightnight.kleinshark.pro/">Ouvrir TRIBBEAT</a>
+  </div>
 </header>
 
 <main id="haut">
-  <div class="hero">
-    <div>
-      <span class="badge"><i class="point"></i>Bêta ouverte · Paris</span>
-      <h1>Rejoins-nous sur <span>TRIBBEAT.</span></h1>
-      <div class="actions">
-        <a class="bouton" href="https://nightnight.kleinshark.pro/">Ouvrir TRIBBEAT</a>
-        <div class="stores">
-          <span class="store"><small>Bientôt sur</small>l'App Store</span>
-          <span class="store"><small>Bientôt sur</small>Google Play</span>
+
+  <section class="parcours" id="appli" aria-label="Découvrir l'appli, étape par étape">
+    <div class="scene accueil" id="scene">
+      <div id="fonds" aria-hidden="true"></div>
+      <div class="vitrine" aria-hidden="true">
+        <div class="porte" id="porte">
+          <div class="tel" id="tel">
+            <div class="face avant"><div class="ecran" id="ecrans"></div></div>
+            <div class="face arriere"><div class="ecran"><img src="captures/09-room.jpg" alt="" width="670" height="1454"></div></div>
+            <div class="tranche g"></div><div class="tranche d"></div>
+          </div>
+          <div class="legende" id="legende"><span id="l-recto"><b>Le crépuscule</b> · TRIBBEAT, la nuit qui commence</span><span id="l-verso" style="opacity:0"><b>L'aube</b> · The Room, les rencontres</span></div>
         </div>
       </div>
-      <p class="sous-titre">Avant. Pendant. Après.</p>
-      <p class="chapeau"><strong>La nuit ne se vit pas seulement sur une piste de danse.</strong> TRIBBEAT est le réseau social de celles et ceux qui aiment sortir, se retrouver, découvrir, partager et faire des rencontres.</p>
+      <div class="carte gauche" id="carte" aria-live="polite"></div>
+      <ol class="rail" id="rail" aria-label="Étapes"></ol>
     </div>
-    <figure class="scene" aria-label="Aperçu de l'appli : l'accueil de TRIBBEAT sous le croissant de lune, puis The Room au soleil levant">
-      <div class="halo halo-crepuscule"></div>
-      <div class="halo halo-aube"></div>
-      <div class="telephone">
-        <div class="face recto"><img src="assets/ecran-crepuscule.jpg" alt="" width="852" height="1846"></div>
-        <div class="face verso"><img src="assets/ecran-aube.jpg" alt="" width="852" height="1846"></div>
+    <section class="ouverture" id="ouverture" aria-labelledby="titre">
+      <div class="lune" aria-hidden="true"></div>
+      <div class="texte">
+        <span class="sur-titre"><i></i>Bêta ouverte · Paris</span>
+        <h1 id="titre">Rejoins-nous sur <span class="degrade">TRIBBEAT.</span></h1>
+        <p class="chapeau"><strong>Avant. Pendant. Après.</strong> Le réseau social de celles et ceux qui aiment sortir, se retrouver, découvrir et faire des rencontres.</p>
+        <div class="actions">
+          <a class="pilule grande" href="https://nightnight.kleinshark.pro/">Ouvrir TRIBBEAT</a>
+          <span class="store"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2"/></svg><span><small>Bientôt sur</small>l'App Store</span></span>
+          <span class="store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3l14 9-14 9z" stroke-linejoin="round"/></svg><span><small>Bientôt sur</small>Google Play</span></span>
+        </div>
+        <ul class="atouts">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Les soirées autour de toi</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Ta tribu sur place</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Rentrer l'esprit tranquille</li>
+        </ul>
       </div>
-      <figcaption>
-        <span class="legende l-crepuscule"><b>Le crépuscule</b> · TRIBBEAT, la nuit qui commence</span>
-        <span class="legende l-aube"><b>L'aube</b> · The Room, les rencontres</span>
-      </figcaption>
-      <p class="note-ia">Écrans de démonstration : la plupart des profils présentés sont des portraits générés par intelligence artificielle.</p>
-    </figure>
-  </div>
+      <div class="place-tel" id="place-tel" aria-hidden="true"></div>
+      <span class="defiler" aria-hidden="true">Découvre l'appli</span>
+    </section>
+    <div class="etapes" id="etapes"></div>
+  </section>
 
-  <section id="appli">
-    <h2>Toute la nuit, dans une appli</h2>
-    <div class="texte">
-      <p>De la préparation de ta soirée aux rencontres en club, des Afters aux échanges avec les artistes et les communautés, TRIBBEAT t'accompagne à chaque moment de la nuit.</p>
-      <p><strong>Que tu sois dehors ou chez toi, la nuit continue sur TRIBBEAT.</strong></p>
+  <section class="bloc" id="tranquille" aria-labelledby="titre-tranquille">
+    <div class="tete">
+      <span class="sur-titre">Toute la nuit</span>
+      <h2 id="titre-tranquille">Sortir l'esprit <span class="degrade">tranquille.</span></h2>
+      <p>Une appli pensée pour la nuit, avec des règles claires et des outils pour rentrer sereinement.</p>
     </div>
-    <div class="cartes">
-      <div class="carte"><div class="trait"></div><h3>Soirées, artistes, lieux</h3><p>Ce qui se passe ce soir et les jours suivants autour de toi, les artistes que tu suis et les lieux où ça bouge.</p></div>
-      <div class="carte"><div class="trait"></div><h3>Ma Tribu</h3><p>Tes amis, tes salons de discussion et tes groupes, pour organiser une sortie et se retrouver sur place.</p></div>
-      <div class="carte"><div class="trait"></div><h3>The Room</h3><p>Rencontres, vibes et nouvelles connexions avec les gens de la nuit, avec un code de bonne conduite à accepter avant d'entrer.</p></div>
-      <div class="carte"><div class="trait"></div><h3>Les Afters</h3><p>Les afters de la tribu, réservés aux membres majeurs dont le téléphone est vérifié.</p></div>
-      <div class="carte"><div class="trait"></div><h3>Safe</h3><p>Des outils pour rentrer sereinement et prévenir un proche de confiance.</p></div>
-      <div class="carte"><div class="trait"></div><h3>Paris d'abord</h3><p>TRIBBEAT commence par la musique électronique, à Paris. D'autres univers suivront.</p></div>
+    <div class="grille">
+      <div class="tuile"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Safe Trajet</h3><p>« Je pars », « Bien arrivé » : si tu ne confirmes pas ton retour, tes proches de confiance sont prévenus.</p></div>
+      <div class="tuile"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><h3>Afters entre majeurs</h3><p>Les afters sont réservés aux membres de plus de 18 ans dont le téléphone est vérifié.</p></div>
+      <div class="tuile"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>The Room, à part</h3><p>Un espace réservé aux adultes, avec un code de bonne conduite à accepter avant d'entrer.</p></div>
     </div>
   </section>
 
-  <section>
-    <p class="accroche">Et si ton téléphone ne te servait pas juste à filmer la soirée ?</p>
-  </section>
-
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <div class="texte">
-      <p>TRIBBEAT est édité par 20 08, une jeune société fondée à Boulogne-Billancourt par trois associés venus de la nuit, de la production et du numérique.</p>
-      <p>Une question, un partenariat, un lieu ou un artiste à nous présenter ? Écris-nous à <a href="mailto:contact@tribbeat.com">contact@tribbeat.com</a>.</p>
+  <section class="aube" aria-labelledby="titre-aube">
+    <div class="soleil" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div>
+    <div class="dedans">
+      <span class="sur-titre">Paris d'abord</span>
+      <h2 id="titre-aube">Rejoins-nous sur <span class="degrade">TRIBBEAT.</span></h2>
+      <p>Que tu sois dehors ou chez toi, la nuit continue sur TRIBBEAT.</p>
+      <div class="actions">
+        <a class="pilule grande" href="https://nightnight.kleinshark.pro/">Ouvrir TRIBBEAT</a>
+        <span class="store"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2"/></svg><span><small>Bientôt sur</small>l'App Store</span></span>
+        <span class="store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3l14 9-14 9z" stroke-linejoin="round"/></svg><span><small>Bientôt sur</small>Google Play</span></span>
+      </div>
     </div>
-  </section>
-
-  <section id="mentions" class="legal">
-    <h2>Mentions légales</h2>
-    <h3>Éditeur du site</h3>
-    <p>20 08, société par actions simplifiée au capital de 300 €.<br>
-    Siège social : 94 rue de Bellevue, 92100 Boulogne-Billancourt, France.<br>
-    Immatriculée au RCS de Nanterre sous le numéro 132 774 126.<br>
-    Contact : <a href="mailto:contact@tribbeat.com">contact@tribbeat.com</a></p>
-    <h3>Directeur de la publication</h3>
-    <p>Frédéric Breziat, président de 20 08.</p>
-    <h3>Hébergeur</h3>
-    <p>GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Site : github.com.</p>
-    <h3>Données personnelles et cookies</h3>
-    <p>Ce site est une simple page de présentation. Il ne dépose aucun cookie, ne contient aucun outil de mesure d'audience et ne collecte aucune donnée personnelle. Si tu nous écris par mail, ton message sert seulement à te répondre.</p>
-    <h3>Propriété intellectuelle</h3>
-    <p>Le nom TRIBBEAT, les logos, les textes et les visuels de ce site sont la propriété de leurs titulaires. Toute reproduction sans autorisation est interdite.</p>
   </section>
 </main>
 
-<footer>
-  <span>© 2026 20 08 · TRIBBEAT</span>
-  <a href="#mentions">Mentions légales</a>
+<footer class="pied" id="contact">
+  <div class="dedans">
+    <div>
+      <img src="assets/mot-symbole.png" alt="TRIBBEAT" width="675" height="96">
+      <p class="qui">TRIBBEAT est édité par 20 08, une jeune société fondée à Boulogne-Billancourt par trois associés venus de la nuit, de la production et du numérique. Écris-nous : <a href="mailto:contact@tribbeat.com">contact@tribbeat.com</a></p>
+    </div>
+    <div class="legal" id="mentions">
+      <h3>Éditeur du site</h3>
+      <p>20 08, société par actions simplifiée au capital de 300 €. Siège social : 94 rue de Bellevue, 92100 Boulogne-Billancourt, France. Immatriculée au RCS de Nanterre sous le numéro 132 774 126.</p>
+      <h3>Directeur de la publication</h3>
+      <p>Frédéric Breziat, président de 20 08.</p>
+      <h3>Hébergeur</h3>
+      <p>GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+      <h3>Données personnelles et cookies</h3>
+      <p>Ce site ne dépose aucun cookie, ne contient aucun outil de mesure d'audience et ne collecte aucune donnée personnelle. Si tu nous écris, ton message sert seulement à te répondre.</p>
+      <h3>Propriété intellectuelle</h3>
+      <p>Le nom TRIBBEAT, les logos, les textes et les visuels de ce site sont la propriété de leurs titulaires. Toute reproduction sans autorisation est interdite.</p>
+    </div>
+    <div class="note">
+      <span>Écrans de démonstration : les profils présentés sont générés par intelligence artificielle, et certaines fonctions sont en préparation.</span>
+      <span>© 2026 20 08 · TRIBBEAT · <button class="couper" id="couper" type="button" aria-pressed="false">Couper l'animation</button></span>
+    </div>
+  </div>
 </footer>
 
-</div>
+<script>
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id);
+const systemeCalme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let calme=systemeCalme;
+const E=[
+ ["Ce soir","Ce soir, près de toi","Les soirées, les artistes et les lieux qui bougent autour de toi, en un coup d'œil.","01-accueil"],
+ ["La carte","Autour de moi, sur la carte","Repère les soirées et les lieux du quartier, et choisis où aller.","02-carte"],
+ ["Les salons","Chaque lieu a son salon","Discute avec celles et ceux qui y sont ce soir, avant même d'y arriver. Et fais-toi de nouveaux amis.","03-salon"],
+ ["Ma Tribu","Ta tribu, sur place","Retrouve tes amis, vois qui sort ce soir et organisez la sortie ensemble.","04-tribu"],
+ ["Mon QR","Un scan, et vous êtes amis","Ta carte de visite de la nuit : fais scanner ton QR, et vous vous retrouvez sur TRIBBEAT.","05-qr"],
+ ["Les DJ","Suis tes artistes","Leurs dates, leurs sons, leurs prochaines soirées, et les amis qui y vont.","06-dj"],
+ ["Les Afters","La nuit continue","Va aux afters, ou organise les tiens. Réservé aux membres majeurs au téléphone vérifié.","07-afters"],
+ ["Safe Trajet","Rentre l'esprit tranquille","« Je pars », « Bien arrivé » : un proche de confiance sait que tu es bien rentré·e.","08-safe"],
+ ["The Room","Et si tu ne terminais pas la nuit seul ?","Pour une nuit ou pour la vie. Un espace à part, réservé aux 18 ans et plus.","09-room"],
+];
+const fonds=$('fonds'),ecrans=$('ecrans'),carte=$('carte'),rail=$('rail'),etapes=$('etapes'),tel=$('tel'),scene=$('scene');
+E.forEach(([court,t,p,img],i)=>{
+  const n=String(i+1).padStart(2,'0');
+  fonds.insertAdjacentHTML('beforeend',`<div class="fond" style="background-image:url(captures/fond-${n}.jpg)"></div>`);
+  ecrans.insertAdjacentHTML('beforeend',`<img class="${i?'':'actif'}" src="captures/${img}.jpg" alt="" width="670" height="1454" decoding="async"${i>1?' loading="lazy"':''}>`);
+  etapes.insertAdjacentHTML('beforeend',`<div class="etape" id="etape-${n}" data-i="${i}"><span class="num">${n}</span><span class="etiquette">${court}</span><h3>${t}</h3><p>${p}</p></div>`);
+  rail.insertAdjacentHTML('beforeend',`<li><button type="button" data-i="${i}"><span>${court}</span><i></i></button></li>`);
+});
+carte.innerHTML=etapes.firstElementChild.innerHTML;
+
+let actuelle=-1; // -1 : l'accueil, le téléphone tourne
+function montre(i){
+  if(i===actuelle)return; actuelle=i;
+  scene.classList.toggle('accueil',i<0);
+  if(i<0){
+    [...fonds.children].forEach(x=>x.classList.remove('actif'));
+    [...ecrans.children].forEach((x,j)=>x.classList.toggle('actif',j===0));
+    rail.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));
+    document.documentElement.style.setProperty('--teinte',266);
+    return;
+  }
+  [...fonds.children].forEach((x,j)=>x.classList.toggle('actif',j===i));
+  [...ecrans.children].forEach((x,j)=>x.classList.toggle('actif',j===i));
+  rail.querySelectorAll('button').forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  carte.innerHTML=etapes.children[i].innerHTML;
+  carte.className='carte '+(i%2?'droite':'gauche');
+  if(!calme)carte.animate([{opacity:0,translate:(i%2?'24px':'-24px')+' 0'},{opacity:1,translate:'0 0'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'});
+  document.documentElement.style.setProperty('--teinte',266+118*i/(E.length-1)); // du violet (lune) à l'orange (soleil)
+}
+const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)montre(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+[...etapes.children].forEach(s=>vu.observe(s));
+const ouverture=$('ouverture'); ouverture.dataset.i=-1; vu.observe(ouverture);
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)etapes.children[+b.dataset.i].scrollIntoView({behavior:calme?'auto':'smooth'})});
+
+// En-tête qui se pose sur un verre dès qu'on défile
+const entete=$('entete');
+const porte=$('porte'),place=$('place-tel'),lRecto=$('l-recto'),lVerso=$('l-verso');
+const inclinaison={x:0,y:0};
+let dx=0,dy=0,taille=1,angle=0,base=0,cote=0;
+function mesure(){ // écart entre la place du téléphone dans l'accueil et sa place au centre du parcours
+  porte.style.transform='none';
+  const t=porte.getBoundingClientRect(),r=place.getBoundingClientRect();
+  dx=r.left+r.width/2-(t.left+t.width/2);
+  dy=r.top+scrollY+r.height/2-(t.top+t.height/2);
+  taille=r.width/porte.offsetWidth; // le téléphone d'accueil peut être plus petit que celui du parcours
+}
+const K=[[0,-16],[.38,16],[.5,164],[.88,196],[1,344]]; // même rotation recto/verso que l'accueil actuel
+function tour(t){
+  const c=Math.floor(t),f=t-c;
+  for(let i=0;i<4;i++){const [a,va]=K[i],[b,vb]=K[i+1];if(f<=b){const u=(f-a)/(b-a),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;return c*360+va+(vb-va)*e}}
+}
+function anime(now){
+  entete.classList.toggle('colle',scrollY>20);
+  const h=Math.min(1,Math.max(0,scrollY/(ouverture.offsetHeight*.6))),e=h*h*(3-2*h);
+  // étapes paires : texte à gauche, téléphone à droite ; impaires : l'inverse
+  const sens=actuelle<0?1:(actuelle%2?-1:1),ecart=innerWidth*(innerWidth>600?.2:.11);
+  cote=calme?sens:cote+(sens-cote)*.07;
+  const x=cote*ecart;
+  porte.style.transform=`translate(${dx+(x-dx)*e}px,${dy*(1-e)}px) scale(${1+(taille-1)*(1-e)})`;
+  let voulu;
+  if(actuelle<0){
+    const auto=calme?0:tour((now||0)/12000);
+    base=Math.round(auto/360)*360;
+    voulu=auto+(base-auto)*Math.min(1,h*2.5); // en défilant, il se pose sur le recto
+  }else{
+    const r=scene.parentElement.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+    voulu=base+(actuelle===E.length-1?180:0)-cote*14+(calme?0:Math.sin(q*Math.PI*E.length)*6); // tourné vers le texte ; The Room : il se retourne
+  }
+  angle=calme?voulu:angle+(voulu-angle)*.1;
+  tel.style.transform=`rotateY(${angle+inclinaison.y}deg) rotateX(${4+inclinaison.x}deg)`;
+  const verso=Math.cos(angle*Math.PI/180)<0;
+  lRecto.style.opacity=verso?0:1; lVerso.style.opacity=verso?1:0;
+  $('legende').style.opacity=Math.max(0,1-h*3);
+  if(!calme)requestAnimationFrame(anime);
+}
+addEventListener('scroll',()=>{if(calme)requestAnimationFrame(anime)},{passive:true});
+addEventListener('resize',()=>{mesure();anime()});
+if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{
+  inclinaison.y=(e.clientX/innerWidth-.5)*16; inclinaison.x=-(e.clientY/innerHeight-.5)*10;
+},{passive:true});
+addEventListener('load',mesure);
+mesure();requestAnimationFrame(anime);
+
+// Le ciel : étoiles qui scintillent et lumières qui dérivent
+const ciel=$('ciel'),ctx=ciel.getContext('2d');
+let L,H,etoiles=[],lumieres=[],boucle=0;
+function prepare(){
+  const d=Math.min(devicePixelRatio||1,1.5);
+  L=ciel.width=innerWidth*d;H=ciel.height=innerHeight*d;
+  const n=Math.round(innerWidth*innerHeight/6000);
+  etoiles=Array.from({length:n},()=>({x:Math.random()*L,y:Math.random()*H,r:(Math.random()*1.2+.3)*d,p:Math.random()*6.3,v:Math.random()*.02+.005,z:Math.random()}));
+  lumieres=Array.from({length:10},()=>({x:Math.random()*L,y:Math.random()*H,r:(Math.random()*120+60)*d,dx:(Math.random()-.5)*.15*d,dy:(Math.random()-.5)*.15*d,h:Math.random()*60}));
+}
+function dessine(){
+  const t=+getComputedStyle(document.documentElement).getPropertyValue('--teinte')||266;
+  const dec=(scrollY*.05)%H;
+  ctx.clearRect(0,0,L,H);
+  ctx.globalCompositeOperation='lighter';
+  for(const o of lumieres){
+    if(!calme){o.x+=o.dx;o.y+=o.dy;if(o.x<-o.r)o.x=L+o.r;if(o.x>L+o.r)o.x=-o.r;if(o.y<-o.r)o.y=H+o.r;if(o.y>H+o.r)o.y=-o.r}
+    const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+    g.addColorStop(0,`hsla(${t+o.h},90%,60%,.10)`);g.addColorStop(1,'hsla(0,0%,0%,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+  for(const s of etoiles){
+    if(!calme)s.p+=s.v;
+    const y=(s.y-dec*s.z+H)%H;
+    ctx.fillStyle=`rgba(240,230,255,${.25+.55*(.5+.5*Math.sin(s.p))})`;
+    ctx.fillRect(s.x,y,s.r,s.r);
+  }
+  if(!calme&&!document.hidden)boucle=requestAnimationFrame(dessine);
+}
+addEventListener('resize',()=>{prepare();dessine()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!calme){cancelAnimationFrame(boucle);dessine()}});
+prepare();dessine();
+
+// Bouton « Couper l'animation »
+const couper=$('couper');
+function applique(){
+  document.documentElement.classList.toggle('calme',calme);
+  couper.textContent=calme?"Relancer l'animation":"Couper l'animation";
+  couper.setAttribute('aria-pressed',calme);
+  requestAnimationFrame(anime);
+  cancelAnimationFrame(boucle);dessine();
+}
+couper.addEventListener('click',()=>{calme=!calme;applique()});
+if(calme)applique();
+</script>
 </body>
 </html>
