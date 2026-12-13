@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRIBBEAT · Avant. Pendant. Après. · Rejoins-nous</title>
-<meta name="description" content="TRIBBEAT, le réseau social de celles et ceux qui aiment sortir : soirées, artistes, lieux, tribus et rencontres. Rejoins-nous, à Paris d'abord.">
+<meta name="description" content="TRIBBEAT, le réseau social de celles et ceux qui aiment sortir : soirées, artistes, lieux, tribus et rencontres. Rejoins-nous.">
 <link rel="icon" href="assets/icone.png">
 <meta property="og:title" content="TRIBBEAT · Rejoins-nous">
 <meta property="og:description" content="Avant. Pendant. Après. La nuit continue sur TRIBBEAT.">
@@ -111,7 +111,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6FB0;outline-offset:3p
 .rail{transition:opacity .4s,visibility .4s}
 .scene.accueil .carte,.scene.accueil .rail{opacity:0;visibility:hidden}
 .carte.gauche{left:7%;right:auto}.carte.droite{right:max(10%,140px);left:auto}
-.num{display:block;font-family:var(--titre);font-weight:800;font-size:60px;line-height:1;color:transparent;-webkit-text-stroke:1px hsl(var(--teinte) 90% 78% / .75);margin-bottom:14px}
 .etiquette{font-family:var(--titre);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:hsl(var(--teinte) 90% 78%)}
 .carte h3,.etape h3{font-size:clamp(22px,2.3vw,30px);margin:8px 0 12px}
 .carte p,.etape p{margin:0;color:var(--texte-2)}
@@ -127,6 +126,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6FB0;outline-offset:3p
 .etape:last-child{min-height:170vh} /* The Room reste à l'écran avant que la page continue */
 .js .etape{visibility:hidden} /* sans JavaScript, les textes restent lisibles ici */
 
+.nuit{position:absolute;z-index:3;left:50%;top:92px;transform:translateX(-50%);width:min(560px,80vw);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;transition:opacity .4s,visibility .4s}
+.scene.accueil .nuit{opacity:0;visibility:hidden}
+.nuit .heure{grid-row:1/3;font-family:var(--titre);font-weight:800;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.nuit .barre{position:relative;height:4px;border-radius:4px;background:linear-gradient(90deg,#7B2FF7,#E0359C 55%,#FF7A1F);opacity:.9}
+.nuit .barre i{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff}
+.nuit .bornes{display:flex;justify-content:space-between;font-size:11px;color:var(--texte-3)}
 /* 3. Sortir l'esprit tranquille */
 .bloc{max-width:1200px;margin:0 auto;padding:140px 28px}
 .bloc .tete{max-width:640px;margin-bottom:56px}
@@ -175,7 +180,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6FB0;outline-offset:3p
   :root{--w:min(240px,56vw,30vh)}
   .carte{width:min(300px,38vw);padding:24px 22px}
   .carte.gauche{left:5%}.carte.droite{right:max(6%,40px)}
-  .num{font-size:40px;margin-bottom:8px}
   .rail{right:6px;gap:4px}
   .rail button{min-height:22px;min-width:22px;justify-content:center}
   .rail button span{display:none}
@@ -195,9 +199,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6FB0;outline-offset:3p
   .ouverture .actions{grid-row:4;grid-column:1/-1;margin-top:28px}
   .ouverture .atouts{grid-row:5;grid-column:1/-1}
   .legende{display:none}
-  .scene .vitrine{inset:0 0 auto 0;height:58vh;padding-top:10vh}
+  .scene .vitrine{inset:0 0 auto 0;height:58vh;padding-top:15vh}
   .carte,.carte.gauche,.carte.droite{left:14px;right:14px;top:auto;bottom:4vh;width:auto;transform:none;padding:18px 20px;border-radius:20px}
-  .num{font-size:30px;margin-bottom:6px}
+
+  .nuit{top:80px;width:calc(100vw - 28px);gap:2px 12px}
+  .nuit .heure{font-size:24px}
   .carte h3{font-size:20px;margin:4px 0 6px}
   .carte p{font-size:15px;line-height:1.5}
 }
@@ -223,7 +229,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6FB0;outline-offset:3p
 
 <main id="haut">
 
-  <section class="parcours" id="appli" aria-label="Découvrir l'appli, étape par étape">
+  <section class="parcours" id="appli" aria-label="Une nuit avec TRIBBEAT, du soir au petit matin">
     <div class="scene accueil" id="scene">
       <div id="fonds" aria-hidden="true"></div>
       <div class="vitrine" aria-hidden="true">
@@ -237,12 +243,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6FB0;outline-offset:3p
         </div>
       </div>
       <div class="carte gauche" id="carte" aria-live="polite"></div>
-      <ol class="rail" id="rail" aria-label="Étapes"></ol>
+      <ol class="rail" id="rail" aria-label="Les heures de la nuit"></ol>
+      <div class="nuit" id="nuit" aria-hidden="true"><span class="heure" id="heure">19:00</span><div class="barre"><i id="curseur"></i></div><div class="bornes"><span>18 h</span><span>minuit</span><span>8 h</span></div></div>
     </div>
     <section class="ouverture" id="ouverture" aria-labelledby="titre">
       <div class="lune" aria-hidden="true"></div>
       <div class="texte">
-        <span class="sur-titre"><i></i>Bêta ouverte · Paris</span>
+        <span class="sur-titre"><i></i>Bêta ouverte</span>
         <h1 id="titre">Rejoins-nous sur <span class="degrade">TRIBBEAT.</span></h1>
         <p class="chapeau"><strong>Avant. Pendant. Après.</strong> Le réseau social de celles et ceux qui aiment sortir, se retrouver, découvrir et faire des rencontres.</p>
         <div class="actions">
@@ -278,7 +285,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6FB0;outline-offset:3p
   <section class="aube" aria-labelledby="titre-aube">
     <div class="soleil" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div>
     <div class="dedans">
-      <span class="sur-titre">Paris d'abord</span>
+      <span class="sur-titre">Le petit matin</span>
       <h2 id="titre-aube">Rejoins-nous sur <span class="degrade">TRIBBEAT.</span></h2>
       <p>Que tu sois dehors ou chez toi, la nuit continue sur TRIBBEAT.</p>
       <div class="actions">
@@ -320,24 +327,27 @@ document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id);
 const systemeCalme=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let calme=systemeCalme;
+// Une nuit avec TRIBBEAT : chaque étape a son heure (minutes depuis 18 h). L'écran garde son fond d'origine.
 const E=[
- ["Ce soir","Ce soir, près de toi","Les soirées, les artistes et les lieux qui bougent autour de toi, en un coup d'œil.","01-accueil"],
- ["La carte","Autour de moi, sur la carte","Repère les soirées et les lieux du quartier, et choisis où aller.","02-carte"],
- ["Les salons","Chaque lieu a son salon","Discute avec celles et ceux qui y sont ce soir, avant même d'y arriver. Et fais-toi de nouveaux amis.","03-salon"],
- ["Ma Tribu","Ta tribu, sur place","Retrouve tes amis, vois qui sort ce soir et organisez la sortie ensemble.","04-tribu"],
- ["Mon QR","Un scan, et vous êtes amis","Ta carte de visite de la nuit : fais scanner ton QR, et vous vous retrouvez sur TRIBBEAT.","05-qr"],
- ["Les DJ","Suis tes artistes","Leurs dates, leurs sons, leurs prochaines soirées, et les amis qui y vont.","06-dj"],
- ["Les Afters","La nuit continue","Va aux afters, ou organise les tiens. Réservé aux membres majeurs au téléphone vérifié.","07-afters"],
- ["Safe Trajet","Rentre l'esprit tranquille","« Je pars », « Bien arrivé » : un proche de confiance sait que tu es bien rentré·e.","08-safe"],
- ["The Room","Et si tu ne terminais pas la nuit seul ?","Pour une nuit ou pour la vie. Un espace à part, réservé aux 18 ans et plus.","09-room"],
+ [60,"Ce soir","19 h. Qu'est-ce qu'on fait ce soir ?","À l'apéro, tu ouvres TRIBBEAT : les soirées, les artistes et les lieux qui bougent autour de toi.","01-accueil","01"],
+ [120,"La carte","20 h. Tu choisis où aller","Sur la carte, repère les soirées du quartier et ce qui est à deux pas.","02-carte","02"],
+ [180,"Ma Tribu","21 h. Tu rameutes ta tribu","Vois qui de tes amis sort ce soir et organisez la sortie ensemble.","04-tribu","04"],
+ [240,"Les DJ","22 h. Tu vérifies qui joue","Les dates et les sons de tes artistes, et les amis qui y vont.","06-dj","06"],
+ [330,"Les salons","23 h 30. Dans la file, tu y es déjà","Chaque lieu a son salon : discute avec celles et ceux qui sont dedans avant même d'entrer.","03-salon","03"],
+ [420,"Mon QR","1 h. Vous vous ajoutez en un scan","Une rencontre sur la piste ? Fais scanner ton QR, et vous vous retrouvez sur TRIBBEAT.","05-qr","05"],
+ [600,"Les Afters","4 h. Tu prolonges la nuit","Trouve un after, ou organise le tien. Réservé aux membres majeurs au téléphone vérifié.","07-afters","07"],
+ [690,"The Room","5 h 30. Et si tu ne terminais pas la nuit seul ?","Pour une nuit ou pour la vie. Un espace à part, réservé aux 18 ans et plus.","09-room","09"],
+ [780,"Safe Trajet","7 h. Tu rentres l'esprit tranquille","« Je pars », « Bien arrivé » : un proche de confiance sait que tu es bien rentré·e.","08-safe","08"],
 ];
+const ROOM=E.findIndex(x=>x[4]==='09-room'); // le téléphone se retourne sur The Room
+const hm=m=>{const t=(18*60+m)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.round(t%60)).padStart(2,'0')};
 const fonds=$('fonds'),ecrans=$('ecrans'),carte=$('carte'),rail=$('rail'),etapes=$('etapes'),tel=$('tel'),scene=$('scene');
-E.forEach(([court,t,p,img],i)=>{
+E.forEach(([min,court,t,p,img,fond],i)=>{
   const n=String(i+1).padStart(2,'0');
-  fonds.insertAdjacentHTML('beforeend',`<div class="fond" style="background-image:url(captures/fond-${n}.jpg)"></div>`);
+  fonds.insertAdjacentHTML('beforeend',`<div class="fond" style="background-image:url(captures/fond-${fond}.jpg)"></div>`);
   ecrans.insertAdjacentHTML('beforeend',`<img class="${i?'':'actif'}" src="captures/${img}.jpg" alt="" width="670" height="1454" decoding="async"${i>1?' loading="lazy"':''}>`);
-  etapes.insertAdjacentHTML('beforeend',`<div class="etape" id="etape-${n}" data-i="${i}"><span class="num">${n}</span><span class="etiquette">${court}</span><h3>${t}</h3><p>${p}</p></div>`);
-  rail.insertAdjacentHTML('beforeend',`<li><button type="button" data-i="${i}"><span>${court}</span><i></i></button></li>`);
+  etapes.insertAdjacentHTML('beforeend',`<div class="etape" id="etape-${n}" data-i="${i}"><span class="etiquette">${court}</span><h3>${t}</h3><p>${p}</p></div>`);
+  rail.insertAdjacentHTML('beforeend',`<li><button type="button" data-i="${i}"><span>${hm(min).replace(':00',' h').replace(':',' h ')} · ${court}</span><i></i></button></li>`);
 });
 carte.innerHTML=etapes.firstElementChild.innerHTML;
 
@@ -382,8 +392,14 @@ function tour(t){
   const c=Math.floor(t),f=t-c;
   for(let i=0;i<4;i++){const [a,va]=K[i],[b,vb]=K[i+1];if(f<=b){const u=(f-a)/(b-a),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;return c*360+va+(vb-va)*e}}
 }
+function heure(){ // position dans la nuit, entre deux étapes
+  const mid=innerHeight/2,es=etapes.children;let m=E[0][0];
+  for(let i=0;i<E.length;i++){const r=es[i].getBoundingClientRect();if(r.top>mid)break;
+    const f=Math.max(0,Math.min(1,(mid-r.top)/r.height-.6)/.4); /* l'heure reste sur l'étape, puis file vers la suivante */m=E[i][0]+((E[i+1]||E[i])[0]-E[i][0])*f}
+  $('heure').textContent=hm(Math.min(m,840));$('curseur').style.left=Math.min(100,m/840*100)+'%';
+}
 function anime(now){
-  entete.classList.toggle('colle',scrollY>20);
+  entete.classList.toggle('colle',scrollY>20);heure();
   const h=Math.min(1,Math.max(0,scrollY/(ouverture.offsetHeight*.6))),e=h*h*(3-2*h);
   // étapes paires : texte à gauche, téléphone à droite ; impaires : l'inverse
   const sens=actuelle<0?1:(actuelle%2?-1:1),ecart=innerWidth*(innerWidth>600?.2:.11);
@@ -397,7 +413,7 @@ function anime(now){
     voulu=auto+(base-auto)*Math.min(1,h*2.5); // en défilant, il se pose sur le recto
   }else{
     const r=scene.parentElement.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-    voulu=base+(actuelle===E.length-1?180:0)-cote*14+(calme?0:Math.sin(q*Math.PI*E.length)*6); // tourné vers le texte ; The Room : il se retourne
+    voulu=base+(actuelle===ROOM?180:0)-cote*14+(calme?0:Math.sin(q*Math.PI*E.length)*6); // tourné vers le texte ; The Room : il se retourne
   }
   angle=calme?voulu:angle+(voulu-angle)*.1;
   tel.style.transform=`rotateY(${angle+inclinaison.y}deg) rotateX(${4+inclinaison.x}deg)`;
